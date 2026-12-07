@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Ram Vastar Bhandar sample collection of Indian sarees and suits.">
+  <title>Ram Vastar Bhandar | Sarees &amp; Suits</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/storefront.js"></script>
+</head>
+<body>
+  <a class="skip" href="#collection">Skip to collection</a>
+  <header class="topbar">
+    <div class="site-width topbar-inner">
+      <a href="/" class="brand" aria-label="Ram Vastar Bhandar home">
+        <svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="20" fill="none" stroke="currentColor"/><path d="M21 6 36 21 21 36 6 21Z M21 12 30 21 21 30 12 21Z M21 18 24 21 21 24 18 21Z" fill="none" stroke="currentColor"/></svg>
+        <span>Ram Vastar <small>Bhandar</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#collection" data-category="sarees">Sarees</a>
+        <a href="#collection" data-category="suits">Suits</a>
+      </nav>
+      <button class="bag" id="bag-btn" type="button" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span>Bag</span> <span id="bag-count" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="site-width hero-grid">
+        <div class="hero-content">
+          <p class="label">The ethnicwear edit</p>
+          <h1 id="hero-title">Drape the <em>occasion.</em></h1>
+          <p class="hero-copy">Discover statement sarees and suit sets for quiet gatherings, big celebrations, and every occasion in between.</p>
+          <a class="button gold" href="#collection" data-category="all">Explore the collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="hero-frame" class="hero-frame">
+          <div id="hero-tilt" class="hero-tilt">
+            <div class="art-shadow"></div>
+            <img class="hero-art" src="/assets/hero.svg" width="680" height="640" alt="Illustration of draped Indian textiles in jewel tones">
+            <div class="plate" aria-hidden="true"><span>01</span><span>THE DRAPE<br>IN FOCUS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="collection" class="site-width collection" aria-labelledby="collection-title">
+      <div class="collection-intro">
+        <div>
+          <p class="label">Browse the collection</p>
+          <h2 id="collection-title">Find your look</h2>
+        </div>
+        <p>Illustrated sample catalogue. Prices and stock are for this demo store.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter" role="group" aria-label="Product categories">
+          <button type="button" data-category="all" aria-pressed="true">All pieces</button>
+          <button type="button" data-category="sarees" aria-pressed="false">Sarees</button>
+          <button type="button" data-category="suits" aria-pressed="false">Suits</button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <span class="sr-only">Search products</span>
+          <input type="search" id="search" placeholder="Search the collection">
+        </label>
+      </div>
+      <p class="catalog-state" id="catalog-state" role="status">Loading collection…</p>
+      <div class="product-grid" id="products"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="site-width footer-inner"><div><p class="label">Ram Vastar Bhandar</p><p>Sarees and suits</p></div><p>Demo store. No live payments or dispatch.</p></div>
+  </footer>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-inner">
+      <div class="panel-header"><h2 id="panel-title"></h2><button type="button" id="close-panel" class="icon-button" aria-label="Close panel">×</button></div>
+      <div id="panel-content"></div>
+    </div>
+  </dialog>
+  <p id="notice" class="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
