@@ -13,7 +13,16 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:8000>. This review starts with the commerce API; the stacked storefront review adds the browser UI. API routes are available on both branches.
+Open <http://127.0.0.1:8000>. Flask serves the UI and API on the same port; there is no separate frontend build.
+
+## Storefront walkthrough
+
+1. Browse the **Sarees** or **Suits** collection, or search by name.
+2. Open a piece, pick a variant, and add it to the bag. The bag stays available after a refresh.
+3. Continue to checkout with fictional details and choose **Place demo order**.
+4. The server validates stock and prices and returns a receipt number.
+
+The illustrated hero uses layered CSS perspective and responds to a desktop pointer. The layout works on mobile and respects reduced-motion preferences.
 
 ## Commerce backend
 
