@@ -1,126 +1,26 @@
-# AI Chatbot (Rule-Based)
+# Ram Vastar Bhandar
 
-This project is a simple AI chatbot built using Python.
-I created this project to understand how basic chatbots work and how user input can be processed and matched with predefined responses using simple Natural Language Processing concepts.<br><br>
+A local demo storefront for sarees and suits. Catalogue products, prices, stock and illustrations are samples, not verified store inventory. Checkout creates a demo cash-on-delivery receipt and updates inventory; it does not take payments, initiate delivery, or send messages. Use fictional checkout details.
 
-The chatbot reads user messages, cleans the text, and searches for matching patterns stored in a JSON file.
-If a match is found, the chatbot returns a response from the available list.
-The code is written in a modular way using functions so that it is easy to understand and maintain.
+## Run locally
 
----
+From the repository root:
 
-## Features
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
 
-Responds to user messages using pattern matching<br>
-Uses a separate JSON file as a knowledge base<br>
-Randomly selects responses to make conversations less repetitive<br>
-Clean and modular function-based structure<br>
-Easy to extend with new intents and responses
+Open <http://127.0.0.1:8000>. This review starts with the commerce API; the stacked storefront review adds the browser UI. API routes are available on both branches.
 
----
+## Commerce backend
 
-## Concepts Used
+- `GET /api/products`: sample catalogue, available variants, and current stock.
+- `POST /api/orders`: validates the bag and demo checkout fields, recalculates prices server-side, and reserves stock and saves a receipt in one SQLite transaction. Safe retries reuse the same request ID and do not reserve stock twice.
+- Delivery is a sample INR 99 below INR 3,000 and free at or above that value.
+- Orders and inventory live in `instance/store.sqlite3` by default; `RAM_STORE_DB` can select another file. Receipts do not contain customer contact or address fields. The prototype does not provide real order fulfilment, authentication, or a public admin interface. Keep it on localhost.
+- Product illustrations are original placeholder artwork. Replace them with the store's approved product photography before accepting customer orders.
 
-Basic Natural Language Processing (NLP)<br>
-Pattern matching<br>
-JSON data handling<br>
-String preprocessing<br>
-Function-based programming design
-
----
-
-## Tech Stack
-
-Python 3<br>
-JSON<br>
-Standard Python libraries
-
----
-
-## Project Structure
-
-ai-chatbot<br>
-│<br>
-├── chatbot.py<br>
-├── intents.json<br>
-├── requirements.txt<br>
-└── README.md
-
----
-
-## How to Run
-
-1. Clone the repository<br>
-
-git clone https://github.com/your-username/ai-chatbot.git
-
-2. Navigate to the project folder<br>
-
-cd ai-chatbot
-
-3. Run the chatbot<br>
-
-python chatbot.py
-
----
-
-## Functions Explained
-
-load_intents(file_path)<br>
-This function loads the chatbot knowledge base from the JSON file.
-It reads the file and returns the data so that the chatbot can use it during conversation.<br><br>
-
-clean_text(text)<br>
-This function processes the user input by converting it to lowercase and removing punctuation.
-Cleaning the text helps improve matching accuracy between user input and stored patterns.<br><br>
-
-find_response(user_input, intents)<br>
-This function searches for a matching pattern inside the intents data.
-If a matching pattern is found, it randomly selects a response from the available responses list.<br>
-If no match is found, it returns a default message.<br><br>
-
-chatbot()<br>
-This is the main function that runs the chatbot loop.
-It continuously accepts user input, checks for the exit condition, and prints the chatbot response.
-
----
-
-## Example Conversation
-
-You: hello<br>
-Bot: Hello! How can I help you?<br><br>
-
-You: what is your name<br>
-Bot: I am an AI chatbot created using Python.<br><br>
-
-You: bye<br>
-Bot: Goodbye.
-
----
-
-## How the System Works
-
-The chatbot follows a simple workflow:<br><br>
-
-User enters a message<br>
-The message is cleaned using the clean_text function<br>
-The program searches for matching patterns in the intents data<br>
-If a match is found, a response is selected randomly<br>
-The response is displayed to the user
-
----
-
-## Why I Built This Project
-
-I built this project to practice Python programming and understand the fundamentals of chatbot development.
-It helped me learn how to structure code using functions, work with JSON files, and implement simple Natural Language Processing logic.
-
----
-
-## Possible Future Improvements
-
-Add machine learning based response prediction<br>
-Add conversation context handling<br>
-Create a graphical user interface<br>
-Deploy the chatbot as a web application<br>
-Improve response matching using NLP libraries
+Run the API tests with `python -m unittest discover -s tests -v`.

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "gulabi-silk",
+    "name": "Gulabi Silk Saree",
+    "category": "sarees",
+    "price": 3290,
+    "description": "Rose-toned drape with a warm metallic border.",
+    "image": "/assets/gulabi-silk.svg",
+    "variants": [
+      {
+        "id": "standard",
+        "label": "Standard drape",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "id": "neel-indigo",
+    "name": "Neel Indigo Saree",
+    "category": "sarees",
+    "price": 2490,
+    "description": "Deep indigo with a quiet, repeating floral motif.",
+    "image": "/assets/neel-indigo.svg",
+    "variants": [
+      {
+        "id": "standard",
+        "label": "Standard drape",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "id": "kesari-drape",
+    "name": "Kesari Festive Saree",
+    "category": "sarees",
+    "price": 3890,
+    "description": "A warm saffron drape with an ornate gold-tone edge.",
+    "image": "/assets/kesari-drape.svg",
+    "variants": [
+      {
+        "id": "standard",
+        "label": "Standard drape",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "id": "meher-sage",
+    "name": "Meher Sage Suit",
+    "category": "suits",
+    "price": 2790,
+    "description": "A sage kurta set with delicate contrast detailing.",
+    "image": "/assets/meher-sage.svg",
+    "variants": [
+      {
+        "id": "s",
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "id": "m",
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "id": "l",
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "id": "xl",
+        "label": "XL",
+        "stock": 3
+      }
+    ]
+  },
+  {
+    "id": "gulaal-berry",
+    "name": "Gulaal Berry Suit",
+    "category": "suits",
+    "price": 3490,
+    "description": "Berry-toned festive suit with a detailed neckline.",
+    "image": "/assets/gulaal-berry.svg",
+    "variants": [
+      {
+        "id": "s",
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "id": "m",
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "id": "l",
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "id": "xl",
+        "label": "XL",
+        "stock": 3
+      }
+    ]
+  },
+  {
+    "id": "noor-sand",
+    "name": "Noor Sand Suit",
+    "category": "suits",
+    "price": 2290,
+    "description": "Soft neutrals and decorative tonal borders.",
+    "image": "/assets/noor-sand.svg",
+    "variants": [
+      {
+        "id": "s",
+        "label": "S",
+        "stock": 3
+      },
+      {
+        "id": "m",
+        "label": "M",
+        "stock": 5
+      },
+      {
+        "id": "l",
+        "label": "L",
+        "stock": 5
+      },
+      {
+        "id": "xl",
+        "label": "XL",
+        "stock": 3
+      }
+    ]
+  }
+]
