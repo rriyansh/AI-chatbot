@@ -25,6 +25,7 @@ const readBag = () => {
 };
 let bag = readBag();
 let products = new Map();
+let catalogStatus = "loading";
 let category = "all";
 let busy = false;
 let retryOrder = null;
@@ -100,7 +101,9 @@ async function loadProducts() {
   const data = await response.json();
   if (!Array.isArray(data.products)) throw new Error("The collection couldn’t load.");
   products = new Map(data.products.map(product => [product.id, product]));
+  catalogStatus = "ready";
   renderProducts();
+  refreshWaitingBag();
 }
 
 function showPanel(title, content, focusSelector = "#panel-title") {
@@ -189,11 +192,23 @@ function changeQty(line, quantity, focusId) {
   cartPanel(focusId);
 }
 function cartPanel(focusId) {
-  const lines = bagLines();
-  if (!lines.length) {
+  if (!bag.length) {
     showPanel("Your bag", [node("p", { text: "Your bag is empty." }), button("Keep browsing", closePanel)]);
     return;
   }
+  if (catalogStatus !== "ready") {
+    const waiting = catalogStatus === "loading";
+    showPanel("Your bag", [
+      node("p", {
+        id: "bag-catalog-status", class: "muted", role: "status",
+        text: waiting ? "Checking availability for your saved bag." :
+          "The collection couldn’t load. Your saved bag is unchanged. Refresh the page to try again.",
+      }),
+      button("Keep browsing", closePanel),
+    ]);
+    return;
+  }
+  const lines = bagLines();
   const rows = lines.map(({ line, product, variant, valid }, i) => {
     const name = product?.name || "Unavailable piece";
     return node("div", { class: "bag-row" }, [
@@ -222,6 +237,9 @@ function cartPanel(focusId) {
   ]);
   const focus = focusId ? document.getElementById(focusId) : null;
   if (focus && !focus.disabled) focus.focus();
+}
+function refreshWaitingBag() {
+  if (panel.open && panelContent.querySelector("#bag-catalog-status")) cartPanel();
 }
 bagButton.addEventListener("click", () => cartPanel());
 
@@ -319,6 +337,8 @@ frame.addEventListener("pointerleave", () => {
 
 writeBag();
 loadProducts().catch(() => {
+  catalogStatus = "failed";
+  refreshWaitingBag();
   catalogState.textContent = "The collection couldn’t load. Refresh the page to try again.";
   notify("Couldn’t load products.");
 });
